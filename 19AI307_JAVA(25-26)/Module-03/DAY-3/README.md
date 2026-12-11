@@ -1,130 +1,104 @@
 # Ex.No:3(C) ABSTRACTION
 
 ## QUESTION:
-
-In a secret intelligence facility, encrypted messages are stored as arrays of characters. Each type of agent has a different way to decode these messages. Define an abstract class Decoder with a method decodeMessage(String[] fragments). There are two types of agents:
-
-AlphaAgent: Extracts a meaningful string by rearranging the fragments based on even indices first, then odd indices, and then reversing the final result.
-
-BetaAgent: Picks all fragments that start and end with the same letter, joins them with -, and removes all vowels from the resulting string.
+Create abstract class GameScore with method finalScore().  
+Subclasses:
+ArcadeGame: score = baseScore + (level × 100)
+PuzzleGame: score = (attempts ≤ 3) ? 1000 - (attempts × 100) : 500
 
 ## AIM:
+To write a Java program that uses an abstract class to calculate final game scores for two types of games:  
+ArcadeGame and PuzzleGame, each implementing its own scoring logic.
 
-To create an abstract class Decoder with an abstract method decodeMessage(), and implement two subclasses, AlphaAgent and BetaAgent, each with a unique decoding technique for encrypted message fragments.
-
-## ALGORITHM :
-
-Create an abstract class Decoder containing an abstract method decodeMessage(String[] fragments).
-
-Create subclass AlphaAgent implementing decodeMessage() by collecting fragments at even indices,then collecting fragments at odd indices,reversing the combined list.
-
-Joining all fragments into one decoded string.
-
-Create subclass BetaAgent implementing decodeMessage() by selecting fragments whose first and last characters match (case-insensitive).
-
-Joining selected fragments using -.
-
-Removing all vowels from the final combined string.
-
-Read number of fragments and store them in a string array.
-
-Read agent type (1 = AlphaAgent, 2 = BetaAgent).
-
-Create the corresponding agent object.
-
-Call decodeMessage() and print the decoded output.
-
-
+## ALGORITHM:
+1. Create an abstract class `GameScore` with the abstract method `finalScore()`.
+2. Create subclass `ArcadeGame` with:
+   - Attributes: `base`, `level`
+   - Scoring rule: `finalScore = base + (level × 100)`
+3. Create subclass `PuzzleGame` with:
+   - Attribute: `attempts`
+   - Scoring rule:
+     - If attempts ≤ 3 → `finalScore = 1000 - (attempts × 100)`
+     - Else → `finalScore = 500`
+4. In the `main` method:
+   - Read `type` (1 for ArcadeGame, 2 for PuzzleGame)
+   - If `type == 1`:
+     - Read `base` and `level`
+     - Create `ArcadeGame` object
+   - Else:
+     - Read `attempts`
+     - Create `PuzzleGame` object
+   - Call `finalScore()` and print the result.
+5. End the program.
 
 ## PROGRAM:
  ```
 /*
-Program to implement a Abstraction using Java
+Program to implement a conditional statement using Java
 Developed by: T.K.SHRIVIMAL
 RegisterNumber: 212224220101
 */
 ```
 
 ## SOURCE CODE:
+```
+import java.util.*;
 
-    import java.util.*;
-    
-    abstract class Decoder {
-        abstract String decodeMessage(String[] fragments);
-    }
-    
-    
-    class AlphaAgent extends Decoder {
-        @Override
-        String decodeMessage(String[] fragments) {
-            List<String> ordered = new ArrayList<>();
-            
-            for (int i = 0; i < fragments.length; i += 2) {
-                ordered.add(fragments[i]);
-            }
-           
-            for (int i = 1; i < fragments.length; i += 2) {
-                ordered.add(fragments[i]);
-            }
-           
-            Collections.reverse(ordered);
-            
-            StringBuilder result = new StringBuilder();
-            for (String s : ordered) {
-                result.append(s);
-            }
-            return result.toString();
-        }
-    }
-    
-    
-    class BetaAgent extends Decoder {
-        @Override
-        String decodeMessage(String[] fragments) {
-            List<String> selected = new ArrayList<>();
-            for (String f : fragments) {
-                if (!f.isEmpty()) {
-                    char first = Character.toLowerCase(f.charAt(0));
-                    char last = Character.toLowerCase(f.charAt(f.length() - 1));
-                    if (first == last) {
-                        selected.add(f);
-                    }
-                }
-            }
-    
-            String joined = String.join("-", selected);
-            return joined.replaceAll("[AEIOUaeiou]", "");
-        }
-    }
-    
-    public class Main {
-        public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
-            int n = Integer.parseInt(sc.nextLine().trim());
-            String[] fragments = new String[n];
-            for (int i = 0; i < n; i++) {
-                fragments[i] = sc.nextLine().trim();
-            }
-            int type = Integer.parseInt(sc.nextLine().trim());
-    
-            Decoder agent;
-            if (type == 1)
-                agent = new AlphaAgent();
-            else
-                agent = new BetaAgent();
-    
-            System.out.println(agent.decodeMessage(fragments));
-            sc.close();
-        }
-    }
+abstract class GameScore
+{
+    abstract int finalScore();
+}
 
-
+class ArcadeGame extends GameScore
+{
+    int base;
+    int level;
+    ArcadeGame(int base,int level)
+    {
+        this.base=base;
+        this.level=level;
+    }
+    @Override
+    int finalScore()
+    {
+        return (base+(level*100));
+    }
+}
+class PuzzleGame extends GameScore
+{
+    int attempts;
+    PuzzleGame(int attempts)
+    {
+        this.attempts=attempts;
+    }
+    @Override
+    int finalScore()
+    {
+        return ((attempts <= 3) ? 1000 - (attempts * 100) : 500);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int type = sc.nextInt();
+        GameScore game;
+        
+        if (type == 1) {
+            int base = sc.nextInt();
+            int level = sc.nextInt();
+            game = new ArcadeGame(base, level);
+        } else {
+            int attempts = sc.nextInt();
+            game = new PuzzleGame(attempts);
+        }
+        
+        System.out.println(game.finalScore());
+    }
+}
+```
 
 ## OUTPUT:
-
-<img width="863" height="626" alt="image" src="https://github.com/user-attachments/assets/b8b9a26f-55ee-4198-bd72-49b1283b029e" />
-
+<img width="354" height="206" alt="image" src="https://github.com/user-attachments/assets/c7d29ada-3636-4732-847f-28a95ba50bc8" />
 
 ## RESULT:
-Therefore the program successfully decodes messages using the rules defined for AlphaAgent and BetaAgent.
-
+The program successfully calculates and displays the final score based on game type and user input using abstract methods and dynamic method dispatch.
